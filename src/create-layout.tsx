@@ -1,11 +1,11 @@
 import React from 'react';
-import { cn } from './utils/cn';
 import type {
-  LayoutConfig,
-  Layout,
-  SlotComponent,
-  SlotProps,
+    Layout,
+    LayoutConfig,
+    SlotComponent,
+    SlotProps,
 } from './types';
+import { cn } from './utils/cn';
 
 // ---------------------------------------------------------------------------
 // Internal slot factory
@@ -90,9 +90,9 @@ export function createLayout<T extends LayoutConfig>(
     const slotConfig = config[key];
 
     layout[key] = createSlotComponent(
-      slotConfig.as ?? 'div',
-      slotConfig.className ?? '',
-      slotConfig.displayName ?? (name ? `${name}.${key}` : key),
+      slotConfig?.as ?? 'div',
+      slotConfig?.className ?? '',
+      slotConfig?.displayName ?? (name ? `${name}.${key}` : key),
     );
   }
 
