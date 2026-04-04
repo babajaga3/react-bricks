@@ -1,5 +1,5 @@
 {
-  "name": "react-bricks",
+  "name": "@babajaga3/react-bricks",
   "version": "0.1.0",
   "description": "A tiny factory for building composable, Tailwind-friendly React layout component systems.",
   "author": "",
