@@ -1,4 +1,4 @@
-import type React from 'react';
+import type React from "react";
 
 // ---------------------------------------------------------------------------
 // Polymorphic "as" prop helpers
@@ -9,18 +9,18 @@ import type React from 'react';
  */
 type PropsOf<C extends React.ElementType> = React.ComponentPropsWithoutRef<C>;
 
-type OwnProps = 'as' | 'className' | 'children';
+type OwnProps = "as" | "className" | "children";
 
 /**
  * Props for a single layout slot component.
  * Supports the `as` prop for full polymorphism — any HTML element or React component.
  */
-export type SlotProps<C extends React.ElementType = 'div'> = {
-  /** Override the rendered element/component for this slot */
-  as?: C;
-  /** Extra classes merged on top of the slot's default className */
-  className?: string;
-  children?: React.ReactNode;
+export type SlotProps<C extends React.ElementType = "div"> = {
+	/** Override the rendered element/component for this slot */
+	as?: C;
+	/** Extra classes merged on top of the slot's default className */
+	className?: string;
+	children?: React.ReactNode;
 } & Omit<PropsOf<C>, OwnProps>;
 
 // ---------------------------------------------------------------------------
@@ -31,23 +31,23 @@ export type SlotProps<C extends React.ElementType = 'div'> = {
  * Configuration for a single slot inside a layout.
  */
 export type SlotConfig = {
-  /**
-   * The HTML element or component this slot renders by default.
-   * @default 'div'
-   */
-  as?: React.ElementType;
+	/**
+	 * The HTML element or component this slot renders by default.
+	 * @default 'div'
+	 */
+	as?: React.ElementType;
 
-  /**
-   * Default Tailwind / CSS classes applied to every instance.
-   * User-supplied `className` is merged on top via tailwind-merge.
-   */
-  className?: string;
+	/**
+	 * Default Tailwind / CSS classes applied to every instance.
+	 * User-supplied `className` is merged on top via tailwind-merge.
+	 */
+	className?: string;
 
-  /**
-   * Label shown in React DevTools.
-   * Defaults to `LayoutName.SlotKey` when using `createLayout`.
-   */
-  displayName?: string;
+	/**
+	 * Label shown in React DevTools.
+	 * Defaults to `LayoutName.SlotKey` when using `createLayout`.
+	 */
+	displayName?: string;
 };
 
 /**
@@ -73,8 +73,10 @@ export type LayoutConfig = Record<string, SlotConfig>;
  * and also narrows the available HTML/component props accordingly.
  */
 export interface SlotComponent {
-  <C extends React.ElementType = 'div'>(props: SlotProps<C>): React.ReactElement | null;
-  displayName?: string;
+	<C extends React.ElementType = "div">(
+		props: SlotProps<C>,
+	): React.ReactElement | null;
+	displayName?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -86,7 +88,7 @@ export interface SlotComponent {
  * Each key in the config becomes a `SlotComponent`.
  */
 export type Layout<T extends LayoutConfig> = {
-  [K in keyof T]: SlotComponent;
+	[K in keyof T]: SlotComponent;
 };
 
 // ---------------------------------------------------------------------------
@@ -104,6 +106,6 @@ export type ExtendConfig<T extends LayoutConfig> = Partial<T> & LayoutConfig;
  * Preserves both the base keys and the extension keys.
  */
 export type ExtendedLayout<
-  TBase extends LayoutConfig,
-  TExt extends LayoutConfig,
+	TBase extends LayoutConfig,
+	TExt extends LayoutConfig,
 > = Layout<Omit<TBase, keyof TExt> & TExt>;

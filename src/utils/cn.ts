@@ -15,21 +15,23 @@ type ClassValue = string | undefined | null | false;
 // Attempt to load peer deps at runtime
 // --------------------------------------------------------------------------
 
-let _twMerge: (((...classes: string[]) => string) | null) = null;
+let _twMerge: ((...classes: string[]) => string) | null = null;
 let _clsx: ((...values: ClassValue[]) => string) | null = null;
 
 try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  _twMerge = (require('tailwind-merge') as { twMerge: (...c: string[]) => string }).twMerge;
+	// eslint-disable-next-line @typescript-eslint/no-var-requires
+	_twMerge = (
+		require("tailwind-merge") as { twMerge: (...c: string[]) => string }
+	).twMerge;
 } catch {
-  // tailwind-merge not installed — no Tailwind conflict resolution
+	// tailwind-merge not installed — no Tailwind conflict resolution
 }
 
 try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  _clsx = (require('clsx') as { clsx: (...v: ClassValue[]) => string }).clsx;
+	// eslint-disable-next-line @typescript-eslint/no-var-requires
+	_clsx = (require("clsx") as { clsx: (...v: ClassValue[]) => string }).clsx;
 } catch {
-  // clsx not installed — use simple join
+	// clsx not installed — use simple join
 }
 
 // --------------------------------------------------------------------------
@@ -48,9 +50,7 @@ try {
  * cn('flex flex-col', isActive && 'bg-blue-500', props.className)
  */
 export function cn(...inputs: ClassValue[]): string {
-  const joined = _clsx
-    ? _clsx(...inputs)
-    : inputs.filter(Boolean).join(' ');
+	const joined = _clsx ? _clsx(...inputs) : inputs.filter(Boolean).join(" ");
 
-  return _twMerge ? _twMerge(joined) : joined;
+	return _twMerge ? _twMerge(joined) : joined;
 }

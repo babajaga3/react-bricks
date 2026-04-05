@@ -1,10 +1,10 @@
-import { createLayout } from './create-layout';
+import { createLayout } from "./create-layout";
 import type {
-  LayoutConfig,
-  Layout,
-  ExtendedLayout,
-  SlotComponent,
-} from './types';
+	LayoutConfig,
+	Layout,
+	ExtendedLayout,
+	SlotComponent,
+} from "./types";
 
 // ---------------------------------------------------------------------------
 // extendLayout
@@ -41,18 +41,18 @@ import type {
  * @param name       Optional DevTools label for the extended layout.
  */
 export function extendLayout<
-  TBase extends LayoutConfig,
-  TExt extends LayoutConfig,
+	TBase extends LayoutConfig,
+	TExt extends LayoutConfig,
 >(
-  base: Layout<TBase>,
-  extension: TExt,
-  name?: string,
+	base: Layout<TBase>,
+	extension: TExt,
+	name?: string,
 ): ExtendedLayout<TBase, TExt> {
-  // Build the new components from the extension config
-  const extendedParts = createLayout(extension, name);
+	// Build the new components from the extension config
+	const extendedParts = createLayout(extension, name);
 
-  // Merge: base slots first, then extension slots override
-  return { ...base, ...extendedParts } as ExtendedLayout<TBase, TExt>;
+	// Merge: base slots first, then extension slots override
+	return { ...base, ...extendedParts } as ExtendedLayout<TBase, TExt>;
 }
 
 // ---------------------------------------------------------------------------
@@ -78,11 +78,8 @@ export function extendLayout<
  * ```
  */
 export function mergeLayouts<
-  A extends Record<string, SlotComponent>,
-  B extends Record<string, SlotComponent>,
->(
-  a: A,
-  b: B,
-): A & B {
-  return { ...a, ...b };
+	A extends Record<string, SlotComponent>,
+	B extends Record<string, SlotComponent>,
+>(a: A, b: B): A & B {
+	return { ...a, ...b };
 }

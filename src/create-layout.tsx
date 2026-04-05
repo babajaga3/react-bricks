@@ -1,46 +1,41 @@
-import React from 'react';
-import type {
-    Layout,
-    LayoutConfig,
-    SlotComponent,
-    SlotProps,
-} from './types';
-import { cn } from './utils/cn';
+import React from "react";
+import type { Layout, LayoutConfig, SlotComponent, SlotProps } from "./types";
+import { cn } from "./utils/cn";
 
 // ---------------------------------------------------------------------------
 // Internal slot factory
 // ---------------------------------------------------------------------------
 
 function createSlotComponent(
-  defaultElement: React.ElementType,
-  defaultClassName: string,
-  displayName: string,
+	defaultElement: React.ElementType,
+	defaultClassName: string,
+	displayName: string,
 ): SlotComponent {
-  /**
-   * Polymorphic slot component.
-   *
-   * - Renders `as` (if provided) or the default element from config.
-   * - Merges the config's default className with the instance's className.
-   * - Forwards all other props straight to the rendered element.
-   */
-  function Slot<C extends React.ElementType = 'div'>({
-    as,
-    className,
-    children,
-    ...rest
-  }: SlotProps<C>): React.ReactElement | null {
-    const Element = (as ?? defaultElement) as React.ElementType;
+	/**
+	 * Polymorphic slot component.
+	 *
+	 * - Renders `as` (if provided) or the default element from config.
+	 * - Merges the config's default className with the instance's className.
+	 * - Forwards all other props straight to the rendered element.
+	 */
+	function Slot<C extends React.ElementType = "div">({
+		as,
+		className,
+		children,
+		...rest
+	}: SlotProps<C>): React.ReactElement | null {
+		const Element = (as ?? defaultElement) as React.ElementType;
 
-    return React.createElement(
-      Element,
-      { className: cn(defaultClassName, className), ...rest },
-      children,
-    );
-  }
+		return React.createElement(
+			Element,
+			{ className: cn(defaultClassName, className), ...rest },
+			children,
+		);
+	}
 
-  Slot.displayName = displayName;
+	Slot.displayName = displayName;
 
-  return Slot as SlotComponent;
+	return Slot as SlotComponent;
 }
 
 // ---------------------------------------------------------------------------
@@ -79,22 +74,22 @@ function createSlotComponent(
  * ```
  */
 export function createLayout<T extends LayoutConfig>(
-  config: T,
-  name?: string,
+	config: T,
+	name?: string,
 ): Layout<T> {
-  const layout = {} as Layout<T>;
+	const layout = {} as Layout<T>;
 
-  for (const key in config) {
-    if (!Object.prototype.hasOwnProperty.call(config, key)) continue;
+	for (const key in config) {
+		if (!Object.prototype.hasOwnProperty.call(config, key)) continue;
 
-    const slotConfig = config[key];
+		const slotConfig = config[key];
 
-    layout[key] = createSlotComponent(
-      slotConfig?.as ?? 'div',
-      slotConfig?.className ?? '',
-      slotConfig?.displayName ?? (name ? `${name}.${key}` : key),
-    );
-  }
+		layout[key] = createSlotComponent(
+			slotConfig?.as ?? "div",
+			slotConfig?.className ?? "",
+			slotConfig?.displayName ?? (name ? `${name}.${key}` : key),
+		);
+	}
 
-  return layout;
+	return layout;
 }
