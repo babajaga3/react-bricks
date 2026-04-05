@@ -130,7 +130,7 @@ const AppLayout  = mergeLayouts(MobileLayout, CardLayout);
 The internal class merger is exported in case you want to use it in your own components.
 
 ```tsx
-import { cn } from 'react-layout-bricks';
+import { cn } from '@babajaga3/react-bricks';
 
 <div className={cn('px-4', isActive && 'bg-blue-500', props.className)} />
 ```
@@ -193,7 +193,7 @@ const Layout = createLayout({ Main: { … }, Header: { … } });
 You can also export the layout type for use in other files:
 
 ```ts
-import type { Layout } from 'react-layout-bricks';
+import type { Layout } from '@babajaga3/react-bricks';
 import type { myLayoutConfig } from './layouts/mobile';
 
 type MobileLayoutType = Layout<typeof myLayoutConfig>;
