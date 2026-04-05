@@ -37,7 +37,11 @@
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts,.tsx",
-    "prepublishOnly": "npm run build && npm run typecheck"
+    "prepublishOnly": "pnpm run build && pnpm run typecheck",
+    "preinstall": "npx only-allow pnpm"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "peerDependencies": {
     "react": ">=17.0.0",
