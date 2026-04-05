@@ -80,7 +80,7 @@ export function createLayout<T extends LayoutConfig>(
 	const layout = {} as Layout<T>;
 
 	for (const key in config) {
-		if (!Object.prototype.hasOwnProperty.call(config, key)) continue;
+		if (!Object.hasOwn(config, key)) continue;
 
 		const slotConfig = config[key];
 
