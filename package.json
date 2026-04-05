@@ -1,6 +1,6 @@
 {
   "name": "@babajaga3/react-bricks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A tiny factory for building composable, Tailwind-friendly React layout component systems.",
   "author": {
     "name": "Toma Bourov",
