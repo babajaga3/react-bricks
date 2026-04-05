@@ -1,73 +1,86 @@
 {
-	"name": "@babajaga3/react-bricks",
-	"version": "0.1.0",
-	"description": "A tiny factory for building composable, Tailwind-friendly React layout component systems.",
-	"author": "",
-	"license": "MIT",
-	"keywords": [
-		"react",
-		"layout",
-		"tailwind",
-		"components",
-		"composable",
-		"typescript"
-	],
-	"sideEffects": false,
-	"type": "module",
-	"main": "./dist/index.cjs",
-	"module": "./dist/index.js",
-	"types": "./dist/index.d.ts",
-	"exports": {
-		".": {
-			"import": {
-				"types": "./dist/index.d.ts",
-				"default": "./dist/index.js"
-			},
-			"require": {
-				"types": "./dist/index.d.cts",
-				"default": "./dist/index.cjs"
-			}
-		}
-	},
-	"files": [
-		"dist"
-	],
-	"scripts": {
-		"build": "tsup",
-		"dev": "tsup --watch",
-		"typecheck": "tsc --noEmit",
-		"lint": "eslint src --ext .ts,.tsx",
-		"prepublishOnly": "pnpm run build && pnpm run typecheck",
-		"preinstall": "npx only-allow pnpm"
-	},
-	"engines": {
-		"node": ">=18.0.0"
-	},
-	"peerDependencies": {
-		"react": ">=17.0.0",
-		"react-dom": ">=17.0.0"
-	},
-	"peerDependenciesMeta": {
-		"tailwind-merge": {
-			"optional": true
-		},
-		"clsx": {
-			"optional": true
-		}
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.4.10",
-		"@types/node": "^25.5.2",
-		"@types/react": "^18.3.0",
-		"@types/react-dom": "^18.3.0",
-		"clsx": "^2.1.1",
-		"tailwind-merge": "^2.5.4",
-		"tsup": "^8.3.0",
-		"typescript": "^5.6.0"
-	},
-	"optionalDependencies": {
-		"clsx": "^2.1.1",
-		"tailwind-merge": "^2.5.4"
-	},
-	"packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be"
+  "name": "@babajaga3/react-bricks",
+  "version": "0.1.0",
+  "description": "A tiny factory for building composable, Tailwind-friendly React layout component systems.",
+  "author": {
+    "name": "Toma Bourov",
+    "url": "https://tomabourov.com",
+    "email": "me@tomabourov.com"
+  },
+  "homepage": "https://github.com/babajaga3/react-bricks#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/babajaga3/react-bricks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/babajaga3/react-bricks/issues",
+    "email": "me@tomabourov.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "layout",
+    "tailwind",
+    "components",
+    "composable",
+    "typescript"
+  ],
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "prepublishOnly": "pnpm run build && pnpm run typecheck",
+    "preinstall": "npx only-allow pnpm"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwind-merge": {
+      "optional": true
+    },
+    "clsx": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.10",
+    "@types/node": "^25.5.2",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.4",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "optionalDependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.4"
+  },
+  "packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be"
 }
