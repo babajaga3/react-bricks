@@ -1,4 +1,4 @@
-# react-layout-bricks
+# react-bricks
 
 A tiny (~1 kB gzipped) factory for building **composable, Tailwind-friendly React layout component systems**. Define your own named layout slots once, then snap them together like bricks anywhere in your codebase.
 
@@ -38,9 +38,9 @@ function Page() {
 ## Installation
 
 ```bash
-npm install react-layout-bricks
+npm install @babajaga3/react-bricks
 # or
-pnpm add react-layout-bricks
+pnpm add @babajaga3/react-bricks
 ```
 
 ### Optional peer dependencies (recommended)
@@ -199,6 +199,12 @@ import type { myLayoutConfig } from './layouts/mobile';
 type MobileLayoutType = Layout<typeof myLayoutConfig>;
 ```
 
+---
+
+## Acknowledgement
+
+The majority of the initial codebase has been generated with Claude Sonnet 4.6 - everything from commit [0b67bb3](https://github.com/babajaga3/react-bricks/commit/0b67bb3b3cc3355d929fa389737b28f88512c253). I had this idea in my mind and it was a fast way to prototype it. Do what you will with that information.
+ 
 ---
 
 ## License
